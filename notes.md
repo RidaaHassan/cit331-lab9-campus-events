@@ -73,3 +73,23 @@ It removes folder paths, so only a file inside uploads can be deleted.
 
 4. What does fputcsv do for a value that contains a comma?
 It puts the value in quotes, so it stays in one cell.
+
+## Task 6: upload
+| Test | Result |
+|---|---|
+| Normal PNG | Saved, thumbnail shown |
+| File over 1 MB | Refused with size message |
+| fake.jpg (really text) | Refused, not a real image |
+| shell.png (really PHP) | Refused, not a real image |
+
+1. Why is the real type checked with finfo and not with the file name or the browser's type?
+The name and browser type can be faked. finfo checks the file's actual content.
+
+2. Why does the file get a random name?
+So it can't overwrite another file or use a dangerous name.
+
+3. What does .htaccess in uploads protect against?
+Running scripts from the folder and listing its files.
+
+4. Which PHP settings limit upload size?
+upload_max_filesize and post_max_size in php.ini.
