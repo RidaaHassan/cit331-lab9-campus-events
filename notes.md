@@ -31,3 +31,24 @@ So nobody can download the data file through the browser.
 
 5. What would happen if two visitors saved at the same instant without a lock?
 One change could overwrite the other, or the file could get damaged.
+
+## Task 3: list
+| Address | Events shown |
+|---|---|
+| category=Workshop | 2 |
+| when=upcoming | 4 |
+| when=past | 2 |
+| q=lab | 3 |
+| category=Talk&when=past | 0 |
+
+1. What does `use ($category, $when, $q, $today)` do in the filter function?
+It lets the function use these variables from outside it.
+
+2. Why is the date compared as a string and why does this work?
+The format is year-month-day with fixed digits, so text order is the same as date order.
+
+3. Why are the flash messages looked up in an array instead of printed?
+So only our own messages can show. Printing $_GET["msg"] directly would allow XSS.
+
+4. Which array functions calculate the statistics?
+array_filter, array_column, array_sum, array_count_values and count.
