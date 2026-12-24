@@ -52,3 +52,24 @@ So only our own messages can show. Printing $_GET["msg"] directly would allow XS
 
 4. Which array functions calculate the statistics?
 array_filter, array_column, array_sum, array_count_values and count.
+
+## Task 5: delete and export
+| Address | Status | What the page shows |
+|---|---|---|
+| events.php | 200 | Events list |
+| delete.php (typed) | 405 | Method Not Allowed message |
+| nonexistent.php | 404 | Not Found |
+| data/events.json | 403 | Forbidden |
+| export.php | 200 | A CSV file downloads |
+
+1. Why must delete use POST?
+Links can be opened automatically by browsers or bots. Actions that change data should not happen that way.
+
+2. What do the two headers in export.php do?
+One says the content is CSV. The other makes the browser download it with a file name.
+
+3. Why does delete.php use basename() before unlink()?
+It removes folder paths, so only a file inside uploads can be deleted.
+
+4. What does fputcsv do for a value that contains a comma?
+It puts the value in quotes, so it stays in one cell.
