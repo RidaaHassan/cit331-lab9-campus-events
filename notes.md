@@ -93,3 +93,17 @@ Running scripts from the folder and listing its files.
 
 4. Which PHP settings limit upload size?
 upload_max_filesize and post_max_size in php.ini.
+
+## Task 7: attack table
+| # | What I did | What happened | Code that stopped it |
+|---|---|---|---|
+| 1 | Added a title with an img tag | Shown as text, no alert | e() in events.php |
+| 2 | Put a script in the search address | Shown as text in the search box | e($q) |
+| 3 | Opened delete.php directly | 405, nothing changed | REQUEST_METHOD check |
+| 4 | Sent id=abc to delete.php | "That event does not exist" | filter_var and redirect |
+| 5 | Uploaded a 2 MB image | Size message, nothing saved | file size check |
+| 6 | Uploaded a text file as .png | Image message, nothing saved | finfo and getimagesize |
+| 7 | Opened data file and uploads folder | Both refused (403) | .htaccess files |
+| 8 | Sent id=1 OR 1=1 to the API | 404 JSON error | FILTER_VALIDATE_INT |
+
+Something I would still improve: add CSRF tokens, a login for admin actions and a real database.
