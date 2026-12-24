@@ -1,0 +1,11 @@
+{
+  "functions": {
+    "api/index.php": { "runtime": "vercel-php@0.7.4" }
+  },
+  "routes": [
+    { "src": "/css/(.*)", "dest": "/css/$1" },
+    { "src": "/uploads/(.*\\.(jpg|png|webp))", "dest": "/uploads/$1" },
+    { "src": "/live\\.html", "dest": "/live.html" },
+    { "src": "/(.*)", "dest": "/api/index.php" }
+  ]
+}
